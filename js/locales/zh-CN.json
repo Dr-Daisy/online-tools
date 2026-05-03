@@ -1,0 +1,894 @@
+{
+  "site": {
+    "title": "工具箱 | 实用小工具集合",
+    "logo": "🧰 工具箱",
+    "subtitle": "实用、便捷的在线工具集合",
+    "footer": "✨ 本站及小程序由 <a href=\"https://kimi.moonshot.cn\" target=\"_blank\" rel=\"noopener noreferrer\">Kimi.ai</a> 智能生成 🤖"
+  },
+  "search": {
+    "placeholder": "搜索工具...",
+    "icon": "🔍"
+  },
+  "stats": {
+    "total": "共 {{count}} 个工具",
+    "filtered": "显示 {{filtered}} 个工具（共 {{total}} 个）",
+    "tag": "标签：{{tag}}"
+  },
+  "empty": {
+    "icon": "🔍",
+    "title": "未找到匹配的工具",
+    "description": "尝试使用其他关键词搜索"
+  },
+  "back": "返回首页",
+  "tags": {
+    "工具": "工具",
+    "计算": "计算",
+    "颜色": "颜色",
+    "设计": "设计",
+    "编码": "编码",
+    "解码": "解码",
+    "Base64": "Base64",
+    "JSON": "JSON",
+    "格式化": "格式化",
+    "图片": "图片",
+    "网络": "网络",
+    "GitHub": "GitHub"
+  },
+  "language": {
+    "name": "简体中文",
+    "switch": "切换语言"
+  },
+  "tools": {
+    "timestamp-converter": {
+      "name": "时间戳转换器",
+      "description": "Unix 时间戳与日期时间相互转换"
+    },
+    "color-picker": {
+      "name": "颜色选择器",
+      "description": "颜色选择和转换工具，支持 HEX、RGB、HSL"
+    },
+    "base64-tool": {
+      "name": "Base64 编解码",
+      "description": "Base64 编码和解码工具，支持文本转换"
+    },
+    "json-formatter": {
+      "name": "JSON 格式化",
+      "description": "JSON 格式化、美化和压缩工具"
+    },
+    "remove-background": {
+      "name": "背景去除工具",
+      "description": "智能图片背景去除工具，支持白色/纯色背景去除，本地处理保护隐私"
+    },
+    "github-hosts": {
+      "name": "GitHub Hosts",
+      "description": "自动获取 GitHub 最新 IP 地址，一键生成 Linux/macOS/Windows hosts 修改命令"
+    },
+    "video-editor": {
+      "name": "视频编辑器",
+      "description": "在线视频编辑器，支持剪辑、格式转换、多轨音频，纯本地处理"
+    }
+  },
+  "base64": {
+    "title": "🔐 Base64 编解码",
+    "subtitle": "Base64 编码和解码工具，支持文本和文件转换",
+    "input": {
+      "label": "输入内容",
+      "placeholder": "在此输入要编码或解码的内容..."
+    },
+    "output": {
+      "label": "结果",
+      "placeholder": "结果将显示在这里..."
+    },
+    "buttons": {
+      "encode": "编码",
+      "decode": "解码",
+      "clear": "清空",
+      "swap": "交换内容",
+      "copy": "复制"
+    },
+    "tips": {
+      "encode": {
+        "title": "编码说明",
+        "content": "Base64 编码用于将二进制数据转换为 ASCII 字符串，常用于数据传输和存储"
+      },
+      "warning": {
+        "title": "注意事项",
+        "content": "解码时输入必须是有效的 Base64 字符串，否则会提示错误"
+      }
+    },
+    "toast": {
+      "enterContent": "请输入内容",
+      "encodeSuccess": "编码成功",
+      "decodeSuccess": "解码成功",
+      "encodeError": "编码失败",
+      "decodeError": "解码失败: 无效的 Base64 字符串",
+      "cleared": "已清空",
+      "swapped": "内容已交换",
+      "copied": "已复制到剪贴板",
+      "nothingToCopy": "没有可复制的内容"
+    }
+  },
+  "colorPicker": {
+    "title": "🎨 科研颜色选择器",
+    "subtitle": "专为科研论文和学术图表设计的颜色选择工具，支持期刊配色、色盲友好方案",
+    "nativePicker": "点击选择颜色",
+    "buttons": {
+      "random": "随机颜色",
+      "save": "保存颜色",
+      "copy": "复制",
+      "clear": "清空"
+    },
+    "labels": {
+      "hex": "HEX",
+      "rgb": "RGB",
+      "hsl": "HSL",
+      "cmyk": "CMYK"
+    },
+    "harmonies": {
+      "title": "色彩和谐",
+      "showAll": "显示全部",
+      "showAllDesc": "查看所有色彩和谐方案",
+      "complementary": "互补色",
+      "complementaryDesc": "色轮相对位置的颜色，对比强烈，适合强调重点",
+      "triadic": "三色搭配",
+      "triadicDesc": "色轮上等距分布的三个颜色，色彩丰富且平衡",
+      "splitComplementary": "分裂互补色",
+      "splitComplementaryDesc": "一种颜色与其互补色两侧的颜色，对比强烈但更柔和",
+      "tetradic": "四色搭配",
+      "tetradicDesc": "两组互补色组成，色彩丰富，适合复杂图表",
+      "analogous": "类似色",
+      "analogousDesc": "色轮上相邻的颜色，和谐统一，适合渐变效果",
+      "monochromatic": "单色系",
+      "monochromaticDesc": "同一色相的不同明度变化，简洁优雅，层次分明"
+    },
+    "savedColors": {
+      "title": "已保存的颜色",
+      "empty": "暂无保存的颜色"
+    },
+    "palettes": {
+      "title": "科研配色方案",
+      "tabs": {
+        "journal": "期刊配色",
+        "colorblind": "色盲友好",
+        "sequential": "渐变色",
+        "diverging": "分歧色"
+      },
+      "nature": "Nature",
+      "science": "Science",
+      "cell": "Cell",
+      "lancet": "Lancet",
+      "okabeIto": "Okabe-Ito",
+      "tolVibrant": "Tol Vibrant",
+      "tolMuted": "Tol Muted",
+      "wong": "Wong",
+      "viridis": "Viridis",
+      "plasma": "Plasma",
+      "inferno": "Inferno",
+      "magma": "Magma",
+      "blues": "Blues",
+      "greens": "Greens",
+      "rdbu": "Red-Blue",
+      "spectral": "Spectral",
+      "piyg": "Pink-Green",
+      "brbg": "Brown-Teal"
+    },
+    "export": {
+      "title": "导出配色"
+    },
+    "tips": {
+      "journal": {
+        "title": "📚 期刊配色",
+        "content": "内置 Nature、Science、Cell 等顶级期刊常用配色方案，确保图表专业美观"
+      },
+      "colorblind": {
+        "title": "♿ 色盲友好",
+        "content": "提供 Okabe-Ito 等色盲友好配色方案，确保图表对所有读者都可访问"
+      },
+      "export": {
+        "title": "💻 代码导出",
+        "content": "一键导出 Matplotlib、LaTeX、R 等代码，直接在论文作图中使用"
+      }
+    },
+    "toast": {
+      "randomGenerated": "已生成随机颜色",
+      "colorSaved": "颜色已保存",
+      "colorExists": "该颜色已存在",
+      "copied": "已复制",
+      "savedCleared": "已清空保存的颜色",
+      "paletteSelected": "已选择配色方案",
+      "colorFromPalette": "已选择配色",
+      "colorApplied": "颜色已应用",
+      "copyError": "复制失败"
+    }
+  },
+  "jsonFormatter": {
+    "title": "📋 JSON 格式化工具",
+    "subtitle": "JSON 格式化、美化和压缩工具，支持语法校验",
+    "backToHome": "返回首页",
+    "input": {
+      "title": "输入 JSON",
+      "placeholder": "{\"key\": \"value\", \"number\": 123}"
+    },
+    "output": {
+      "title": "输出结果",
+      "placeholder": "格式化后的结果将显示在这里..."
+    },
+    "buttons": {
+      "format2": "格式化 (2空格)",
+      "format4": "4空格缩进",
+      "minify": "压缩",
+      "validate": "校验",
+      "clear": "清空",
+      "loadExample": "加载示例",
+      "copy": "复制",
+      "paste": "粘贴",
+      "download": "下载"
+    },
+    "stats": {
+      "charCount": "字符数:",
+      "size": "大小:",
+      "bytes": "B",
+      "keyCount": "键数:"
+    },
+    "tips": {
+      "tip1Title": "💡 使用技巧",
+      "tip1Desc": "支持快捷键 Ctrl+V 直接粘贴 JSON 内容，快速开始格式化",
+      "tip2Title": "✨ 智能校验",
+      "tip2Desc": "自动检测 JSON 语法错误，精确定位问题所在位置",
+      "tip3Title": "🔒 隐私保护",
+      "tip3Desc": "所有处理在本地浏览器完成，数据不会上传到服务器"
+    },
+    "toast": {
+      "message": "提示信息",
+      "emptyInput": "请输入 JSON 内容",
+      "formatSuccess": "格式化成功",
+      "minifySuccess": "压缩成功",
+      "parseError": "JSON 解析错误: {{message}}",
+      "validateSuccess": "✓ JSON 格式正确",
+      "cleared": "已清空",
+      "exampleLoaded": "已加载示例数据",
+      "nothingToCopy": "没有可复制的内容",
+      "nothingToDownload": "没有可下载的内容",
+      "copySuccess": "已复制到剪贴板",
+      "copyError": "复制失败",
+      "clipboardError": "无法访问剪贴板",
+      "pasted": "已粘贴",
+      "autoPasted": "📋 已粘贴到输入框",
+      "downloadSuccess": "文件已下载"
+    }
+  },
+  "timestampConverter": {
+    "title": "⏰ 时间戳转换器",
+    "subtitle": "Unix 时间戳与日期时间相互转换",
+    "backToHome": "返回首页",
+    "sections": {
+      "timestampToDate": {
+        "title": "时间戳转日期",
+        "label": "Unix 时间戳 (秒或毫秒)",
+        "placeholder": "例如: 1700000000"
+      },
+      "dateToTimestamp": {
+        "title": "日期转时间戳",
+        "label": "日期时间"
+      }
+    },
+    "buttons": {
+      "convertToDate": "转换为日期",
+      "now": "现在",
+      "convertToTimestamp": "转换为时间戳"
+    },
+    "result": {
+      "title": "转换结果",
+      "localTime": "本地时间",
+      "utcTime": "UTC时间",
+      "isoFormat": "ISO格式",
+      "seconds": "秒级",
+      "milliseconds": "毫秒级"
+    },
+    "tips": {
+      "what": {
+        "title": "💡 什么是时间戳",
+        "content": "Unix 时间戳是从 1970年1月1日 UTC 开始计算的秒数或毫秒数"
+      },
+      "auto": {
+        "title": "🔄 自动识别",
+        "content": "系统会自动识别秒级（10位）和毫秒级（13位）时间戳"
+      },
+      "shortcut": {
+        "title": "⚡ 快捷操作",
+        "content": "点击\"现在\"按钮可快速填充当前时间戳"
+      }
+    }
+  },
+  "removeBackground": {
+    "title": "🎨 透明背景转换器 Pro",
+    "subtitle": "智能去除白色/纯色背景，完美支持剪贴板操作",
+    "backToHome": "返回首页",
+    "buttons": {
+      "paste": "粘贴 (Ctrl+V)",
+      "upload": "上传图片",
+      "copyResult": "复制结果",
+      "download": "下载 PNG"
+    },
+    "settings": {
+      "title": "设置",
+      "tolerance": {
+        "label": "颜色容差",
+        "value": "30",
+        "hint": "数值越大，去除范围越广"
+      },
+      "mode": {
+        "label": "去除模式",
+        "white": "白色背景",
+        "color": "指定颜色",
+        "auto": "自动检测"
+      },
+      "targetColor": {
+        "label": "目标颜色",
+        "picker": "取色"
+      },
+      "options": {
+        "label": "选项",
+        "feather": "边缘羽化",
+        "invert": "反转选择"
+      }
+    },
+    "panels": {
+      "original": {
+        "title": "原始图片",
+        "placeholder": "按 Ctrl+V 粘贴图片"
+      },
+      "result": {
+        "title": "透明背景",
+        "placeholder": "处理后的图片"
+      }
+    },
+    "status": {
+      "waiting": "等待输入...",
+      "processing": "正在处理...",
+      "completed": "处理完成：已去除 {{percent}}% 的像素",
+      "transparentPixels": "透明像素: {{count}}"
+    },
+    "tips": {
+      "usage": {
+        "title": "💡 使用技巧",
+        "content": "如果背景去除不干净，尝试调高\"颜色容差\"数值（建议 20-50）"
+      },
+      "formats": {
+        "title": "🎨 支持格式",
+        "content": "支持 JPG、PNG、GIF、WebP 等常见格式，输出为透明 PNG"
+      },
+      "privacy": {
+        "title": "✨ 隐私保护",
+        "content": "所有处理在本地浏览器完成，图片不会上传到服务器"
+      }
+    },
+    "toast": {
+      "pasted": "📋 已从剪贴板粘贴图片",
+      "readClipboard": "✅ 读取剪贴板成功",
+      "noImage": "⚠️ 剪贴板中没有图片，请使用 Ctrl+V",
+      "useCtrlV": "请直接按 Ctrl+V 粘贴图片",
+      "copied": "✅ 已复制到剪贴板！",
+      "copyError": "❌ 复制失败，请尝试下载",
+      "downloadStarted": "⬇️ 下载已开始",
+      "uploadFirst": "请先上传或粘贴图片",
+      "pickColorHint": "🎨 点击原始图片选取颜色，按 ESC 取消",
+      "colorPicked": "✅ 已选取颜色 {{color}}"
+    }
+  },
+  "githubhosts": {
+    "title": "🐙 GitHub Hosts",
+    "subtitle": "自动获取 GitHub 最新 IP 地址，一键生成 hosts 修改命令",
+    "fetchBtn": "获取最新 IP",
+    "loading": "正在获取...",
+    "ipResults": "解析结果",
+    "commands": "一键修改命令",
+    "copy": "复制",
+    "copied": "已复制",
+    "linuxCmdTitle": "Linux 命令 (需要 sudo 权限)",
+    "macosCmdTitle": "macOS 命令 (需要 sudo 权限)",
+    "windowsCmdTitle": "Windows 命令 (需要管理员权限)",
+    "hostsContent": "Hosts 文件内容",
+    "hostsContentSubtitle": "(可直接复制粘贴到 hosts 文件)",
+    "hostsContentTitle": "直接复制使用",
+    "tips": {
+      "usage": {
+        "title": "使用说明",
+        "content": "点击「获取最新 IP」按钮，系统会自动解析 GitHub 相关域名的 IP 地址。解析完成后，选择对应平台复制命令，在终端中以管理员权限执行即可。"
+      },
+      "warning": {
+        "title": "注意事项",
+        "content": "修改 hosts 文件需要管理员/root 权限。执行命令前请确保理解命令的作用。IP 地址可能会变动，如遇连接问题请重新获取。"
+      }
+    },
+    "toast": {
+      "allSuccess": "所有 IP 获取成功",
+      "partialSuccess": "部分 IP 获取成功",
+      "allFailed": "获取失败，请稍后重试",
+      "copied": "命令已复制到剪贴板",
+      "noCommand": "没有可复制的命令",
+      "noContent": "没有可复制的内容",
+      "hostsCopied": "Hosts 内容已复制到剪贴板"
+    }
+  },
+  "snake": {
+    "title": "🐍 贪食蛇游戏",
+    "subtitle": "使用 Rust + WebAssembly 开发的高性能贪食蛇小游戏",
+    "score": "得分",
+    "length": "长度",
+    "highScore": "最高分",
+    "buttons": {
+      "pause": "暂停",
+      "resume": "继续",
+      "restart": "重新开始"
+    },
+    "controls": {
+      "title": "游戏说明",
+      "keyboard": "使用方向键或 WASD 控制蛇的移动",
+      "pauseKey": "空格键暂停游戏",
+      "goal": "吃掉红色食物增长得分，不要撞到自己！"
+    },
+    "gameOver": {
+      "title": "游戏结束",
+      "finalScore": "最终得分",
+      "newRecord": "🎉 新纪录！",
+      "pressRestart": "按 R 键或点击按钮重新开始"
+    },
+    "loading": "加载 Rust WASM 模块中...",
+    "toast": {
+      "gameOver": "游戏结束！得分：{{score}}",
+      "newRecord": "🎉 恭喜！创造了新纪录！",
+      "paused": "游戏已暂停",
+      "resumed": "游戏继续"
+    }
+  },
+  "pythonIde": {
+    "title": "🐍 Python IDE",
+    "subtitle": "基于 Pyodide 的在线 Python 集成开发环境，支持代码编辑、Notebook 模式、包管理",
+    "loading": "Pyodide 加载中...",
+    "loadingEditor": "正在初始化编辑器...",
+    "ready": "就绪",
+    "error": "加载失败",
+    "modes": {
+      "ide": "IDE",
+      "notebook": "Notebook"
+    },
+    "buttons": {
+      "run": "运行",
+      "clear": "清空输出",
+      "packages": "包管理",
+      "save": "保存项目",
+      "load": "加载",
+      "install": "安装",
+      "refresh": "刷新",
+      "export": "导出",
+      "exportTitle": "导出为 Python ZIP",
+      "fullscreen": "全屏模式",
+      "cancel": "取消",
+      "confirm": "确认",
+      "savePlot": "保存"
+    },
+    "editor": {
+      "hint": "按 Ctrl+Enter 运行代码"
+    },
+    "output": {
+      "title": "输出",
+      "console": "终端",
+      "plots": "图表",
+      "hide": "隐藏输出",
+      "show": "显示输出",
+      "clear": "清空"
+    },
+    "notebook": {
+      "addCode": "代码单元",
+      "addMarkdown": "Markdown",
+      "codePlaceholder": "输入 Python 代码...",
+      "markdownPlaceholder": "输入 Markdown..."
+    },
+    "fileExplorer": {
+      "title": "文件",
+      "newFile": "新建文件",
+      "newFolder": "新建文件夹",
+      "upload": "上传文件",
+      "prompt": "请输入文件名",
+      "folderPrompt": "请输入文件夹名",
+      "fileExists": "文件/文件夹已存在",
+      "folderCreated": "文件夹已创建",
+      "confirmDelete": "确定要删除吗？",
+      "dragHint": "拖拽文件到此处上传",
+      "download": "下载",
+      "delete": "删除",
+      "hideSidebar": "隐藏侧边栏",
+      "showSidebar": "显示侧边栏"
+    },
+    "contextMenu": {
+      "newFile": "📄 新建文件",
+      "newFolder": "📁 新建文件夹",
+      "rename": "✏️ 重命名",
+      "download": "⬇️ 下载",
+      "delete": "🗑️ 删除"
+    },
+    "packages": {
+      "title": "📦 包管理器",
+      "source": "PyPI 源",
+      "install": "安装包",
+      "placeholder": "numpy, pandas, matplotlib...",
+      "versionPlaceholder": "版本号 (可选，如: 1.24.0)",
+      "installed": "已安装包",
+      "loading": "加载中...",
+      "defaultSource": "默认 (pypi.org) - 推荐",
+      "tsinghuaSource": "清华大学 - 可能受浏览器限制",
+      "versionHint": "留空版本号则安装最新版本",
+      "corsError": "安装失败: CORS 限制，请尝试使用默认 PyPI 源",
+      "packageNotFound": "安装失败: 未找到包 \"{{package}}\"，请检查包名是否正确",
+      "versionError": "安装失败: 版本 \"{{version}}\" 不可用，请检查版本号",
+      "corsWarning": "清华源可能因浏览器 CORS 限制无法使用，如安装失败请切换回默认源"
+    },
+    "fullscreen": {
+      "enter": "进入全屏",
+      "exit": "退出全屏"
+    },
+    "editorMenu": {
+      "undo": "↩️ 撤销",
+      "redo": "↪️ 重做",
+      "cut": "✂️ 剪切",
+      "copy": "📋 复制",
+      "paste": "📄 粘贴",
+      "selectAll": "☑️ 全选",
+      "format": "✨ 格式化代码",
+      "find": "🔍 查找",
+      "replace": "🔄 替换"
+    },
+    "tabMenu": {
+      "closeTab": "关闭标签",
+      "closeOtherTabs": "关闭其他",
+      "closeTabsToRight": "关闭右侧",
+      "copyPath": "复制路径",
+      "revealInExplorer": "在文件夹中显示"
+    },
+    "outputMenu": {
+      "copyOutput": "📋 复制输出",
+      "clearOutput": "🗑️ 清空输出",
+      "selectAllOutput": "☑️ 全选"
+    },
+    "emptyMenu": {
+      "newFile": "📄 新建文件",
+      "newFolder": "📁 新建文件夹",
+      "pasteFile": "📋 粘贴文件",
+      "toggleFullscreen": "⛶ 全屏模式"
+    },
+    "toast": {
+      "noCode": "请输入代码",
+      "noPackage": "请输入包名",
+      "runSuccess": "运行完成",
+      "runError": "运行出错",
+      "installSuccess": "{{package}} 安装成功",
+      "installError": "安装失败: {{error}}",
+      "saved": "项目已保存",
+      "loaded": "项目已加载",
+      "loadError": "加载失败",
+      "fileExists": "文件已存在",
+      "renamed": "重命名成功",
+      "pathCopied": "路径已复制",
+      "revealedInExplorer": "已在文件树中展开",
+      "outputCopied": "输出已复制",
+      "formatted": "代码已格式化",
+      "alreadyFormatted": "代码已经是格式化状态",
+      "clipboardError": "无法访问剪贴板",
+      "noOutput": "没有可复制的内容",
+      "fileCreated": "文件已创建",
+      "fullscreenEnter": "已进入全屏模式",
+      "fullscreenExit": "已退出全屏模式",
+      "fullscreenError": "无法进入全屏模式",
+      "plotSaved": "图表已保存",
+      "fileDownloaded": "已下载: {{name}}",
+      "folderDownloaded": "文件夹已下载: {{name}}.zip",
+      "downloadFailed": "下载失败: {{error}}",
+      "moveToSubfolderError": "不能将文件夹移动到其子文件夹中",
+      "duplicateName": "目标位置已存在同名文件/文件夹",
+      "moveSuccess": "移动成功",
+      "exportSuccess": "Python 项目已导出为 ZIP（包含 requirements.txt）",
+      "exportFailed": "导出失败: {{error}}",
+      "zipLoaded": "ZIP 项目已加载",
+      "fileSkipped": "文件 {{name}} 已存在，已跳过",
+      "fileUploaded": "文件 {{name}} 已上传",
+      "imageUploaded": "图片 {{name}} 已上传",
+      "videoUploaded": "视频 {{name}} 已上传",
+      "audioUploaded": "音频 {{name}} 已上传",
+      "fileUploadedWithSize": "文件 {{name}} 已上传 ({{size}})",
+      "moveInDevelopment": "文件移动功能开发中",
+      "noPackages": "暂无已安装包",
+      "packagesLoadFailed": "加载失败",
+      "noCellOutput": "无输出"
+    }
+  },
+  "imageEditor": {
+    "title": "🖼️ 图片编辑器",
+    "subtitle": "简单易用的在线图片编辑工具，支持裁剪、旋转、翻转等功能",
+    "backToHome": "返回首页",
+    "buttons": {
+      "upload": "上传图片",
+      "download": "下载图片",
+      "copy": "复制到剪贴板",
+      "paste": "粘贴 (Ctrl+V)",
+      "reset": "重置",
+      "undo": "撤销"
+    },
+    "crop": {
+      "hint": "按住鼠标拖动选择裁剪区域"
+    },
+    "tools": {
+      "transform": {
+        "title": "变换"
+      },
+      "rotate": {
+        "left": "左旋",
+        "right": "右旋"
+      },
+      "flip": {
+        "horizontal": "水平翻转",
+        "vertical": "垂直翻转"
+      },
+      "crop": {
+        "title": "裁剪",
+        "start": "开始裁剪",
+        "apply": "应用",
+        "cancel": "取消",
+        "freeRatio": "自由"
+      },
+      "resize": {
+        "title": "调整大小",
+        "width": "宽度",
+        "height": "高度",
+        "keepRatio": "保持比例",
+        "apply": "应用调整"
+      }
+    },
+    "canvas": {
+      "title": "画布",
+      "placeholder": "点击上传或拖拽图片到此处"
+    },
+    "status": {
+      "waiting": "等待上传图片...",
+      "ready": "准备就绪"
+    },
+    "tips": {
+      "crop": {
+        "title": "✂️ 自由裁剪",
+        "content": "支持自由裁剪和固定比例裁剪，拖拽调整裁剪区域"
+      },
+      "transform": {
+        "title": "🔄 快速变换",
+        "content": "支持左旋、右旋、水平翻转、垂直翻转等多种变换操作"
+      },
+      "privacy": {
+        "title": "✨ 隐私保护",
+        "content": "所有处理在本地浏览器完成，图片不会上传到服务器"
+      }
+    },
+    "toast": {
+      "message": "提示信息",
+      "imageLoaded": "图片加载成功",
+      "rotated": "已旋转 {{degrees}}°",
+      "flipped": "已翻转",
+      "cropped": "裁剪成功",
+      "cropHint": "点击裁剪按钮后，在图片上按住鼠标拖动选择裁剪区域",
+      "cropTooSmall": "裁剪区域太小，请重新选择",
+      "resized": "调整大小成功",
+      "invalidSize": "尺寸无效",
+      "reset": "已重置",
+      "undone": "已撤销",
+      "downloadStarted": "下载已开始",
+      "pasted": "已从剪贴板粘贴图片",
+      "copied": "已复制到剪贴板",
+      "copyError": "复制失败，请重试",
+      "pasteError": "粘贴失败，请重试",
+      "noImageInClipboard": "剪贴板中没有图片"
+    }
+  },
+  "videoEditor": {
+    "title": "🎬 在线视频编辑器",
+    "loading": {
+      "title": "正在初始化编辑器...",
+      "subtitle": "首次加载可能需要一些时间"
+    },
+    "buttons": {
+      "upload": "上传视频",
+      "export": "导出",
+      "downloadOriginal": "下载原视频",
+      "setCurrent": "设为当前",
+      "preview": "预览",
+      "apply": "应用",
+      "clearAll": "清空所有",
+      "addAudio": "添加音频",
+      "addVideo": "添加视频"
+    },
+    "upload": {
+      "hint": "支持 MP4, MOV, AVI, WebM 等格式"
+    },
+    "menu": {
+      "file": "文件",
+      "edit": "编辑",
+      "view": "视图",
+      "help": "帮助",
+      "newProject": "新建项目",
+      "openVideo": "打开视频",
+      "saveProject": "保存项目",
+      "exportVideo": "导出视频",
+      "undo": "撤销",
+      "redo": "重做",
+      "cut": "剪切",
+      "copy": "复制",
+      "paste": "粘贴",
+      "delete": "删除",
+      "split": "分割片段",
+      "selectAll": "全选",
+      "zoomIn": "放大时间轴",
+      "zoomOut": "缩小时间轴",
+      "fitTimeline": "适应窗口",
+      "fullscreen": "全屏",
+      "shortcuts": "快捷键"
+    },
+    "panels": {
+      "project": "项目",
+      "effects": "效果",
+      "properties": "属性"
+    },
+    "project": {
+      "videoClips": "视频素材",
+      "audioClips": "音频素材",
+      "noClips": "暂无素材",
+      "noAudioClips": "暂无音频"
+    },
+    "effects": {
+      "video": "视频效果",
+      "audio": "音频效果",
+      "fadeIn": "淡入",
+      "fadeOut": "淡出",
+      "blur": "模糊",
+      "grayscale": "黑白",
+      "volume": "音量调节",
+      "fadeAudio": "音频淡入淡出"
+    },
+    "properties": {
+      "selectClip": "请选择片段查看属性",
+      "basic": "基本信息",
+      "position": "位置",
+      "video": "视频设置",
+      "name": "名称",
+      "duration": "时长",
+      "start": "开始时间",
+      "end": "结束时间",
+      "volume": "音量",
+      "speed": "播放速度"
+    },
+    "preview": {
+      "title": "预览"
+    },
+    "tabs": {
+      "video": "视频",
+      "export": "导出"
+    },
+    "video": {
+      "volume": "音量"
+    },
+    "cut": {
+      "startTime": "开始时间",
+      "endTime": "结束时间",
+      "segments": "已添加的片段",
+      "noSegments": "暂无片段"
+    },
+    "convert": {
+      "format": "输出格式",
+      "quality": "视频质量",
+      "resolution": "分辨率",
+      "gifOptions": "GIF 选项",
+      "fps": "帧率",
+      "width": "宽度 (px)"
+    },
+    "quality": {
+      "high": "高质量 (原画)",
+      "medium": "中等质量",
+      "low": "低质量 (压缩)"
+    },
+    "resolution": {
+      "original": "原始分辨率"
+    },
+    "audio": {
+      "volume": "音量调整",
+      "mute": "静音原视频",
+      "addTrack": "添加音轨",
+      "trackOffset": "音轨偏移 (秒)",
+      "trackVolume": "音轨音量"
+    },
+    "info": {
+      "title": "视频信息",
+      "noVideo": "未加载视频",
+      "name": "文件名",
+      "size": "大小",
+      "duration": "时长",
+      "resolution": "分辨率"
+    },
+    "empty": {
+      "title": "拖放视频到此处",
+      "subtitle": "或从左侧导入"
+    },
+    "timeline": {
+      "hint1": "点击时间轴跳转，拖拽调整裁剪点",
+      "hint2": "绿色=开始点 红色=结束点",
+      "videoTrack1": "视频 1",
+      "videoTrack2": "视频 2",
+      "audioTrack1": "音频 1",
+      "audioTrack2": "音频 2"
+    },
+    "processing": {
+      "title": "正在导出...",
+      "subtitle": "正在处理视频",
+      "eta": "预计剩余时间",
+      "cpu": "CPU",
+      "memory": "内存",
+      "cancel": "取消导出",
+      "cancelling": "正在停止导出...",
+      "stopping": "正在停止...",
+      "waiting": "等待当前操作完成...",
+      "cancelHint": "已收到取消请求，需等待当前编码/渲染完成后才能停止，请稍候...",
+      "phase": "当前阶段",
+      "processed": "已处理",
+      "initializing": "初始化",
+      "preparing": "准备中...",
+      "analyzing": "分析时间线..."
+    },
+    "exportSettings": {
+      "title": "导出设置",
+      "audioTitle": "导出音频设置",
+      "exportType": "导出类型",
+      "video": "视频",
+      "audioOnly": "仅音频",
+      "format": "格式",
+      "audioFormat": "音频格式",
+      "resolution": "分辨率",
+      "originalResolution": "原始分辨率",
+      "preset": "编码速度",
+      "quality": "质量 (CRF)",
+      "cancel": "取消",
+      "startExport": "开始导出",
+      "filename": "文件名",
+      "filenameHint": "留空使用默认名称"
+    },
+    "shortcuts": {
+      "title": "键盘快捷键",
+      "playPause": "播放/暂停",
+      "split": "分割片段",
+      "razor": "切割工具",
+      "select": "选择工具",
+      "hand": "手型工具",
+      "delete": "删除选中",
+      "undo": "撤销",
+      "redo": "重做",
+      "cut": "剪切",
+      "copy": "复制",
+      "paste": "粘贴",
+      "zoom": "缩放时间轴",
+      "frameStep": "逐帧移动",
+      "markInOut": "标记入点/出点",
+      "goToInOut": "跳到入点/出点",
+      "goToStartEnd": "跳到开头/结尾"
+    },
+    "toast": {
+      "message": "提示信息",
+      "videoLoaded": "视频已加载",
+      "invalidTime": "开始时间必须小于结束时间",
+      "segmentAdded": "片段已添加",
+      "segmentsCleared": "已清空所有片段",
+      "audioAdded": "音频已添加",
+      "noVideo": "请先上传视频",
+      "exportSuccess": "导出成功",
+      "exportError": "导出失败",
+      "selectClip": "请先选择一个片段",
+      "mainClipDelete": "不能删除主视频片段",
+      "clipDeleted": "片段已删除",
+      "clipSplit": "片段已分割",
+      "outOfRange": "播放头必须在片段范围内"
+    }
+  }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="colorPicker.title">科研颜色选择器 | Scientific Color Picker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../js/i18n.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-700 p-4 md:p-8">
+    <div class="language-switcher-container"></div>
+
+    <div class="max-w-6xl mx-auto">
+        <a href="../../index.html" class="inline-flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors mb-6">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            <span data-i18n="back">返回首页</span>
+        </a>
+
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent" data-i18n="colorPicker.title">
+                🎨 科研颜色选择器
+            </h1>
+            <p class="text-slate-500 text-lg" data-i18n="colorPicker.subtitle">专为科研论文和学术图表设计的颜色选择工具</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl shadow-2xl p-6 md:p-8 mb-6">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div>
+                        <div id="colorPreview" class="w-full h-40 rounded-xl border-2 border-slate-600 flex items-center justify-center text-xl font-semibold shadow-lg transition-colors duration-200" style="background-color: #4F46E5; color: #ffffff;">
+                            #4F46E5
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <input type="color" id="nativePicker" value="#4f46e5">
+                        <span class="text-slate-500" data-i18n="colorPicker.nativePicker">点击选择颜色</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="randomColor()" class="btn-primary text-white px-5 py-2.5 rounded-lg font-medium flex items-center gap-2 shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            <span data-i18n="colorPicker.buttons.random">随机颜色</span>
+                        </button>
+                        <button onclick="saveColor()" class="btn-secondary text-white px-5 py-2.5 rounded-lg font-medium flex items-center gap-2 shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                            </svg>
+                            <span data-i18n="colorPicker.buttons.save">保存颜色</span>
+                        </button>
+                    </div>
+
+                    <div id="message"></div>
+
+                    <div class="space-y-4 pt-4 border-t border-slate-200">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-slate-600" data-i18n="colorPicker.labels.hex">HEX</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="hexInput" value="#4F46E5" class="color-input flex-1 px-4 py-3 rounded-lg text-slate-700 font-mono">
+                                <button onclick="copyValue('hexInput')" class="btn-secondary text-white px-4 py-2 rounded-lg font-medium flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span data-i18n="colorPicker.buttons.copy">复制</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-slate-600" data-i18n="colorPicker.labels.rgb">RGB</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="rgbInput" value="rgb(79, 70, 229)" class="color-input flex-1 px-4 py-3 rounded-lg text-slate-700 font-mono">
+                                <button onclick="copyValue('rgbInput')" class="btn-secondary text-white px-4 py-2 rounded-lg font-medium flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span data-i18n="colorPicker.buttons.copy">复制</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-slate-600" data-i18n="colorPicker.labels.hsl">HSL</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="hslInput" value="hsl(245, 79%, 59%)" class="color-input flex-1 px-4 py-3 rounded-lg text-slate-700 font-mono">
+                                <button onclick="copyValue('hslInput')" class="btn-secondary text-white px-4 py-2 rounded-lg font-medium flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span data-i18n="colorPicker.buttons.copy">复制</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-slate-600" data-i18n="colorPicker.labels.cmyk">CMYK</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="cmykInput" value="cmyk(65%, 69%, 0%, 10%)" class="color-input flex-1 px-4 py-3 rounded-lg text-slate-700 font-mono" readonly>
+                                <button onclick="copyValue('cmykInput')" class="btn-secondary text-white px-4 py-2 rounded-lg font-medium flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span data-i18n="colorPicker.buttons.copy">复制</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="section-title text-lg font-semibold text-slate-800 m-0" data-i18n="colorPicker.palettes.title">科研配色方案</h3>
+                            <div class="rich-dropdown" id="paletteDropdown">
+                                <div class="rich-dropdown-trigger" onclick="togglePaletteDropdown()">
+                                    <div class="flex-1">
+                                        <div class="text-sm font-medium text-slate-700" id="paletteDropdownTitle">期刊配色</div>
+                                        <div class="dropdown-preview-bar" id="paletteDropdownPreview"></div>
+                                    </div>
+                                    <svg class="w-4 h-4 text-slate-400 transition-transform" id="paletteDropdownArrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                                <div class="rich-dropdown-menu" id="paletteDropdownMenu"></div>
+                            </div>
+                        </div>
+
+                        <div id="journalTab" class="palette-content">
+                            <div class="grid grid-cols-1 gap-3" id="journalPalettes"></div>
+                        </div>
+                        <div id="colorblindTab" class="palette-content hidden">
+                            <div class="grid grid-cols-1 gap-3" id="colorblindPalettes"></div>
+                        </div>
+                        <div id="sequentialTab" class="palette-content hidden">
+                            <div class="grid grid-cols-1 gap-3" id="sequentialPalettes"></div>
+                        </div>
+                        <div id="divergingTab" class="palette-content hidden">
+                            <div class="grid grid-cols-1 gap-3" id="divergingPalettes"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="section-title text-lg font-semibold text-slate-800 m-0" data-i18n="colorPicker.harmonies.title">色彩和谐</h3>
+                            <div class="rich-dropdown wide" id="harmonyDropdown">
+                                <div class="rich-dropdown-trigger" onclick="toggleHarmonyDropdown()">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="text-sm font-medium text-slate-700 truncate" id="harmonyDropdownTitle">互补色</div>
+                                        <div class="harmony-small-preview" id="harmonyDropdownPreview"></div>
+                                    </div>
+                                    <svg class="w-4 h-4 text-slate-400 transition-transform flex-shrink-0 ml-2" id="harmonyDropdownArrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                                <div class="rich-dropdown-menu" id="harmonyDropdownMenu"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4" id="harmonyContainer">
+                            <div id="harmony-complementary" class="harmony-section">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="text-sm font-medium text-slate-700" data-i18n="colorPicker.harmonies.complementary">互补色</div>
+                                        <div class="text-xs text-slate-500 mb-2" data-i18n="colorPicker.harmonies.complementaryDesc">色轮相对位置的颜色，对比强烈，适合强调重点</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 flex-wrap" id="complementary"></div>
+                            </div>
+
+                            <div id="harmony-triadic" class="harmony-section hidden">
+                                <div class="text-sm font-medium text-slate-700" data-i18n="colorPicker.harmonies.triadic">三色搭配</div>
+                                <div class="text-xs text-slate-500 mb-2" data-i18n="colorPicker.harmonies.triadicDesc">色轮上等距分布的三个颜色，色彩丰富且平衡</div>
+                                <div class="flex gap-2 flex-wrap" id="triadic"></div>
+                            </div>
+
+                            <div id="harmony-splitComplementary" class="harmony-section hidden">
+                                <div class="text-sm font-medium text-slate-700" data-i18n="colorPicker.harmonies.splitComplementary">分裂互补色</div>
+                                <div class="text-xs text-slate-500 mb-2" data-i18n="colorPicker.harmonies.splitComplementaryDesc">一种颜色与其互补色两侧的颜色，对比强烈但更柔和</div>
+                                <div class="flex gap-2 flex-wrap" id="splitComplementary"></div>
+                            </div>
+
+                            <div id="harmony-tetradic" class="harmony-section hidden">
+                                <div class="text-sm font-medium text-slate-700" data-i18n="colorPicker.harmonies.tetradic">四色搭配</div>
+                                <div class="text-xs text-slate-500 mb-2" data-i18n="colorPicker.harmonies.tetradicDesc">两组互补色组成，色彩丰富，适合复杂图表</div>
+                                <div class="flex gap-2 flex-wrap" id="tetradic"></div>
+                            </div>
+
+                            <div id="harmony-analogous" class="harmony-section hidden">
+                                <div class="text-sm font-medium text-slate-700" data-i18n="colorPicker.harmonies.analogous">类似色</div>
+                                <div class="text-xs text-slate-500 mb-2" data-i18n="colorPicker.harmonies.analogousDesc">色轮上相邻的颜色，和谐统一，适合渐变效果</div>
+                                <div class="flex gap-2 flex-wrap" id="analogous"></div>
+                            </div>
+
+                            <div id="harmony-monochromatic" class="harmony-section hidden">
+                                <div class="text-sm font-medium text-slate-700" data-i18n="colorPicker.harmonies.monochromatic">单色系</div>
+                                <div class="text-xs text-slate-500 mb-2" data-i18n="colorPicker.harmonies.monochromaticDesc">同一色相的不同明度变化，简洁优雅，层次分明</div>
+                                <div class="flex gap-2 flex-wrap" id="monochromatic"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-slate-200">
+                <h3 class="section-title text-lg font-semibold text-slate-800 mb-4" data-i18n="colorPicker.export.title">导出配色</h3>
+                <div class="flex justify-between items-center mb-4">
+                    <select id="exportSelect" class="custom-select" onchange="switchExportTab(this.value)">
+                        <option value="matplotlib">Matplotlib</option>
+                        <option value="latex">LaTeX</option>
+                        <option value="r">R</option>
+                        <option value="python">Python</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <pre id="exportCode" class="code-block"></pre>
+                    <button onclick="copyExportCode()" class="absolute top-2 right-2 btn-secondary px-3 py-1 rounded text-sm" data-i18n="colorPicker.buttons.copy">复制</button>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-slate-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="section-title text-lg font-semibold text-slate-800" data-i18n="colorPicker.savedColors.title">已保存的颜色</h3>
+                    <button onclick="clearSaved()" class="btn-secondary text-white px-4 py-2 rounded-lg font-medium text-sm">
+                        <span data-i18n="colorPicker.buttons.clear">清空</span>
+                    </button>
+                </div>
+                <div class="flex gap-3 flex-wrap" id="savedColors">
+                    <span class="text-slate-400 text-sm" data-i18n="colorPicker.savedColors.empty">暂无保存的颜色</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="glass-panel p-4 rounded-xl">
+                <h4 class="font-semibold text-blue-600 mb-2" data-i18n="colorPicker.tips.journal.title">📚 期刊配色</h4>
+                <p class="text-slate-600" data-i18n="colorPicker.tips.journal.content">内置 Nature、Science、Cell 等顶级期刊常用配色方案，确保图表专业美观</p>
+            </div>
+            <div class="glass-panel p-4 rounded-xl">
+                <h4 class="font-semibold text-purple-600 mb-2" data-i18n="colorPicker.tips.colorblind.title">♿ 色盲友好</h4>
+                <p class="text-slate-600" data-i18n="colorPicker.tips.colorblind.content">提供 Okabe-Ito 等色盲友好配色方案，确保图表对所有读者都可访问</p>
+            </div>
+            <div class="glass-panel p-4 rounded-xl">
+                <h4 class="font-semibold text-green-600 mb-2" data-i18n="colorPicker.tips.export.title">💻 代码导出</h4>
+                <p class="text-slate-600" data-i18n="colorPicker.tips.export.content">一键导出 Matplotlib、LaTeX、R 等代码，直接在论文作图中使用</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-4 right-4 bg-white border border-slate-200 text-slate-800 px-6 py-3 rounded-xl shadow-2xl transform translate-x-full transition-transform duration-300 z-[110] flex items-center gap-3 hidden">
+        <span id="toastIcon" class="text-xl">✅</span>
+        <span id="toastMessage" data-i18n="colorPicker.toast.copied">提示信息</span>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

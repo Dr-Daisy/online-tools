@@ -1,0 +1,88 @@
+{
+  "tools": [
+    {
+      "id": "video-editor",
+      "name": "🎬 视频编辑器",
+      "description": "基于 FFmpeg WASM 的在线视频编辑器，支持视频剪辑、格式转换、多轨音频等功能，纯本地处理保护隐私",
+      "icon": "🎬",
+      "path": "tools/video-editor/index.html",
+      "tags": ["工具", "视频", "编辑", "FFmpeg"],
+      "date": "2026-03-06"
+    },
+    {
+      "id": "python-ide",
+      "name": "🐍 Python IDE",
+      "description": "基于 Pyodide 的在线 Python 集成开发环境，支持代码编辑、Notebook 模式、matplotlib 图表显示、pip 包管理",
+      "icon": "🐍",
+      "path": "tools/python-ide/index.html",
+      "tags": ["工具", "Python", "编程", "IDE"],
+      "date": "2026-03-06"
+    },
+    {
+      "id": "github-hosts",
+      "name": "GitHub Hosts",
+      "description": "自动获取 GitHub 最新 IP 地址，一键生成 Linux/macOS/Windows hosts 修改命令",
+      "icon": "🐙",
+      "path": "tools/github-hosts/index.html",
+      "tags": [
+        "网络",
+        "GitHub",
+        "工具"
+      ],
+      "date": "2026-03-05"
+    },
+    {
+      "id": "remove-background",
+      "name": "背景去除工具",
+      "description": "智能图片背景去除工具，支持白色/纯色背景去除，本地处理保护隐私",
+      "icon": "🖼️",
+      "path": "tools/remove-background/index.html",
+      "tags": [
+        "图片",
+        "设计",
+        "工具"
+      ],
+      "date": "2026-03-05"
+    },
+    {
+      "id": "color-picker",
+      "name": "科研颜色选择器",
+      "description": "专为科研论文设计的颜色选择器，提供Nature/Science等期刊配色、色盲友好方案、色彩和谐与代码导出",
+      "icon": "🎨",
+      "path": "tools/color-picker/index.html",
+      "tags": [
+        "颜色",
+        "科研",
+        "设计"
+      ],
+      "date": "2026-03-05"
+    },
+    {
+      "id": "snake-game",
+      "name": "贪食蛇游戏",
+      "description": "使用 Rust + WebAssembly 开发的高性能贪食蛇小游戏，支持键盘和触屏控制",
+      "icon": "🐍",
+      "path": "tools/snake-game/index.html",
+      "tags": [
+        "游戏",
+        "娱乐",
+        "Rust",
+        "WASM"
+      ],
+      "date": "2026-03-06"
+    },
+    {
+      "id": "image-editor",
+      "name": "图片编辑器",
+      "description": "简单易用的在线图片编辑工具，支持裁剪、旋转、翻转、调整大小等功能",
+      "icon": "🖼️",
+      "path": "tools/image-editor/index.html",
+      "tags": [
+        "图片",
+        "设计",
+        "工具"
+      ],
+      "date": "2026-03-06"
+    }
+  ]
+}
