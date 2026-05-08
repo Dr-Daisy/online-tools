@@ -15,13 +15,13 @@ const I18N = (function() {
 
     // 当前语言
     let currentLang = config.defaultLang;
-    
+
     // 翻译数据缓存
     let translations = {};
-    
+
     // 语言加载状态
     let isLoaded = false;
-    
+
     // 语言名称映射（用于显示）
     const langNames = {
         'zh-CN': '简体中文',
@@ -30,50 +30,58 @@ const I18N = (function() {
 
     /**
      * 检测浏览器语言
+     * @returns {string} 检测到的语言代码
      */
     function detectBrowserLanguage() {
         const browserLang = navigator.language || navigator.userLanguage || '';
-        
+
         // 检查是否是中文（包括各种中文变体）
         if (browserLang.startsWith('zh')) {
             return 'zh-CN';
         }
-        
+
         // 检查是否是英文
         if (browserLang.startsWith('en')) {
             return 'en';
         }
-        
+
         // 默认返回中文
         return config.defaultLang;
     }
 
     /**
      * 获取用户偏好语言（从 localStorage 或浏览器检测）
+     * @returns {string} 偏好语言代码
      */
     function getPreferredLanguage() {
-        // 首先检查 localStorage 中保存的偏好
-        const saved = localStorage.getItem(config.storageKey);
-        if (saved && config.supportedLangs.includes(saved)) {
-            return saved;
+        try {
+            // 首先检查 localStorage 中保存的偏好
+            const saved = localStorage.getItem(config.storageKey);
+            if (saved && config.supportedLangs.includes(saved)) {
+                return saved;
+            }
+        } catch (e) {
+            console.warn('localStorage unavailable:', e);
         }
-        
+
         // 否则检测浏览器语言
         return detectBrowserLanguage();
     }
 
     /**
      * 加载翻译文件
+     * @param {string} lang - 语言代码
+     * @returns {Promise<object>} 翻译数据对象
      */
     async function loadTranslations(lang) {
         if (translations[lang]) {
             return translations[lang];
         }
-        
+
         // 通过当前脚本的路径确定翻译文件路径
         // 这种方法在 GitHub Pages 子路径部署和本地开发都能正常工作
         let localePath;
-        
+
         // 获取 i18n.js 脚本的 src
         const scripts = document.getElementsByTagName('script');
         let i18nScriptSrc = '';
@@ -83,7 +91,7 @@ const I18N = (function() {
                 break;
             }
         }
-        
+
         if (i18nScriptSrc) {
             // 从 i18n.js 的路径推导出 locales 的路径
             // i18n.js 在 /js/i18n.js，locales 在 /js/locales/
@@ -98,7 +106,7 @@ const I18N = (function() {
                 localePath = `./js/locales/${lang}.json`;
             }
         }
-        
+
         try {
             const response = await fetch(localePath);
             if (!response.ok) {
@@ -115,11 +123,14 @@ const I18N = (function() {
 
     /**
      * 获取嵌套对象的值
+     * @param {object} obj - 对象
+     * @param {string} key - 点分隔的键
+     * @returns {*} 键对应的值，不存在时返回 null
      */
     function getNestedValue(obj, key) {
         const keys = key.split('.');
         let value = obj;
-        
+
         for (const k of keys) {
             if (value && typeof value === 'object' && k in value) {
                 value = value[k];
@@ -127,33 +138,36 @@ const I18N = (function() {
                 return null;
             }
         }
-        
+
         return value;
     }
 
     /**
      * 翻译指定键
+     * @param {string} key - 翻译键
+     * @param {object} replacements - 变量替换对象
+     * @returns {string} 翻译后的文本
      */
     function t(key, replacements = {}) {
         const currentTranslations = translations[currentLang] || {};
         let text = getNestedValue(currentTranslations, key);
-        
+
         // 如果当前语言没有翻译，尝试默认语言
         if (!text && currentLang !== config.defaultLang) {
             const defaultTranslations = translations[config.defaultLang] || {};
             text = getNestedValue(defaultTranslations, key);
         }
-        
+
         // 如果仍然没有，返回键名
         if (!text) {
             return key;
         }
-        
+
         // 替换变量
         Object.keys(replacements).forEach(placeholder => {
             text = text.replace(new RegExp(`{{${placeholder}}}`, 'g'), replacements[placeholder]);
         });
-        
+
         return text;
     }
 
@@ -165,7 +179,7 @@ const I18N = (function() {
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
             const text = t(key);
-            
+
             // 检查是否有特殊属性需要翻译
             const attr = element.getAttribute('data-i18n-attr');
             if (attr) {
@@ -194,36 +208,42 @@ const I18N = (function() {
         document.documentElement.lang = currentLang === 'zh-CN' ? 'zh-CN' : 'en';
 
         // 触发自定义事件，通知页面内容已更新
-        document.dispatchEvent(new CustomEvent('i18n:updated', { 
-            detail: { lang: currentLang } 
+        document.dispatchEvent(new CustomEvent('i18n:updated', {
+            detail: { lang: currentLang }
         }));
     }
 
     /**
      * 切换语言
+     * @param {string} lang - 目标语言代码
      */
     async function setLanguage(lang) {
         if (!config.supportedLangs.includes(lang)) {
             console.warn(`Unsupported language: ${lang}`);
             return;
         }
-        
+
         if (lang === currentLang) {
             return;
         }
-        
+
         currentLang = lang;
-        localStorage.setItem(config.storageKey, lang);
-        
+        try {
+            localStorage.setItem(config.storageKey, lang);
+        } catch (e) {
+            console.warn('localStorage unavailable:', e);
+        }
+
         await loadTranslations(lang);
         updatePageContent();
-        
+
         // 更新语言切换按钮状态
         updateLanguageSwitcher();
     }
 
     /**
      * 创建语言切换器 HTML
+     * @returns {HTMLElement} 语言切换器容器元素
      */
     function createLanguageSwitcher() {
         const container = document.createElement('div');
@@ -246,7 +266,7 @@ const I18N = (function() {
         // 添加事件监听
         const btn = container.querySelector('#langBtn');
         const dropdown = container.querySelector('#langDropdown');
-        
+
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             dropdown.classList.toggle('show');
@@ -264,6 +284,12 @@ const I18N = (function() {
             dropdown.classList.remove('show');
         });
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                dropdown.classList.remove('show');
+            }
+        });
+
         return container;
     }
 
@@ -273,11 +299,11 @@ const I18N = (function() {
     function updateLanguageSwitcher() {
         const btn = document.querySelector('#langBtn');
         const dropdown = document.querySelector('#langDropdown');
-        
+
         if (btn) {
             btn.querySelector('.lang-text').textContent = langNames[currentLang];
         }
-        
+
         if (dropdown) {
             dropdown.querySelectorAll('.lang-option').forEach(option => {
                 option.classList.toggle('active', option.getAttribute('data-lang') === currentLang);
@@ -287,6 +313,7 @@ const I18N = (function() {
 
     /**
      * 初始化语言切换器
+     * @param {string} containerSelector - 容器选择器
      */
     function initLanguageSwitcher(containerSelector) {
         const container = document.querySelector(containerSelector);
@@ -298,29 +325,31 @@ const I18N = (function() {
 
     /**
      * 初始化 i18n
+     * @param {object} options - 配置选项
+     * @returns {Promise<object>} i18n 公共 API
      */
     async function init(options = {}) {
         // 合并配置
         Object.assign(config, options);
-        
+
         // 获取偏好语言
         currentLang = getPreferredLanguage();
-        
+
         // 加载翻译
         await loadTranslations(currentLang);
-        
+
         // 如果是默认语言且不是当前语言，也加载默认语言作为后备
         if (currentLang !== config.defaultLang) {
             await loadTranslations(config.defaultLang);
         }
-        
+
         isLoaded = true;
-        
+
         // 更新页面内容
         updatePageContent();
-        
+
         console.log(`i18n initialized with language: ${currentLang}`);
-        
+
         return {
             lang: currentLang,
             t: t,

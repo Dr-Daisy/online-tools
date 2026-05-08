@@ -17,7 +17,11 @@
   "empty": {
     "icon": "🔍",
     "title": "未找到匹配的工具",
-    "description": "尝试使用其他关键词搜索"
+    "description": "尝试使用其他关键词搜索",
+    "errorTitle": "出错了"
+  },
+  "error": {
+    "loadFailed": "加载工具列表失败，请刷新页面重试"
   },
   "back": "返回首页",
   "tags": {
@@ -32,7 +36,18 @@
     "格式化": "格式化",
     "图片": "图片",
     "网络": "网络",
-    "GitHub": "GitHub"
+    "GitHub": "GitHub",
+    "视频": "视频",
+    "编辑": "编辑",
+    "FFmpeg": "FFmpeg",
+    "Python": "Python",
+    "编程": "编程",
+    "IDE": "IDE",
+    "游戏": "游戏",
+    "娱乐": "娱乐",
+    "Rust": "Rust",
+    "WASM": "WASM",
+    "科研": "科研"
   },
   "language": {
     "name": "简体中文",
@@ -66,6 +81,18 @@
     "video-editor": {
       "name": "视频编辑器",
       "description": "在线视频编辑器，支持剪辑、格式转换、多轨音频，纯本地处理"
+    },
+    "python-ide": {
+      "name": "🐍 Python IDE",
+      "description": "基于 Pyodide 的在线 Python 集成开发环境，支持代码编辑、Notebook 模式、matplotlib 图表显示、pip 包管理"
+    },
+    "snake-game": {
+      "name": "贪食蛇游戏",
+      "description": "使用 Rust + WebAssembly 开发的高性能贪食蛇小游戏，支持键盘和触屏控制"
+    },
+    "image-editor": {
+      "name": "图片编辑器",
+      "description": "简单易用的在线图片编辑工具，支持裁剪、旋转、翻转、调整大小等功能"
     }
   },
   "base64": {
@@ -198,7 +225,8 @@
       "paletteSelected": "已选择配色方案",
       "colorFromPalette": "已选择配色",
       "colorApplied": "颜色已应用",
-      "copyError": "复制失败"
+      "copyError": "复制失败",
+      "storageError": "保存失败：存储空间不足"
     }
   },
   "jsonFormatter": {
@@ -308,7 +336,8 @@
       "paste": "粘贴 (Ctrl+V)",
       "upload": "上传图片",
       "copyResult": "复制结果",
-      "download": "下载 PNG"
+      "download": "下载 PNG",
+      "cancel": "取消"
     },
     "settings": {
       "title": "设置",
@@ -373,7 +402,12 @@
       "downloadStarted": "⬇️ 下载已开始",
       "uploadFirst": "请先上传或粘贴图片",
       "pickColorHint": "🎨 点击原始图片选取颜色，按 ESC 取消",
-      "colorPicked": "✅ 已选取颜色 {{color}}"
+      "colorPicked": "✅ 已选取颜色 {{color}}",
+      "invalidFileType": "⚠️ 请上传图片文件（JPG、PNG、GIF、WebP）",
+      "imageResized": "📐 图片已自动缩放至 {{width}}×{{height}} 以保证性能",
+      "invalidHex": "❌ 无效的十六进制颜色代码",
+      "invalidImage": "❌ 无法读取该文件，请上传有效的图片",
+      "processError": "❌ 图片处理出错，请刷新页面重试"
     }
   },
   "githubhosts": {
@@ -391,6 +425,10 @@
     "hostsContent": "Hosts 文件内容",
     "hostsContentSubtitle": "(可直接复制粘贴到 hosts 文件)",
     "hostsContentTitle": "直接复制使用",
+    "resolving": "解析中...",
+    "fetchFailed": "获取失败",
+    "noValidIP": "未能获取到有效的 IP 地址，请稍后重试",
+    "initialHostsContent": "# 请点击\"获取最新 IP\"按钮生成 hosts 内容",
     "tips": {
       "usage": {
         "title": "使用说明",
@@ -403,12 +441,13 @@
     },
     "toast": {
       "allSuccess": "所有 IP 获取成功",
-      "partialSuccess": "部分 IP 获取成功",
+      "partialSuccess": "成功获取 {{success}}/{{total}} 个 IP",
       "allFailed": "获取失败，请稍后重试",
       "copied": "命令已复制到剪贴板",
       "noCommand": "没有可复制的命令",
       "noContent": "没有可复制的内容",
-      "hostsCopied": "Hosts 内容已复制到剪贴板"
+      "hostsCopied": "Hosts 内容已复制到剪贴板",
+      "copyFailed": "复制失败，请重试"
     }
   },
   "snake": {
@@ -604,7 +643,7 @@
   },
   "imageEditor": {
     "title": "🖼️ 图片编辑器",
-    "subtitle": "简单易用的在线图片编辑工具，支持裁剪、旋转、翻转等功能",
+    "subtitle": "简单易用的在线图片编辑工具，支持裁剪、旋转、翻转、滤镜等功能",
     "backToHome": "返回首页",
     "buttons": {
       "upload": "上传图片",
@@ -612,7 +651,8 @@
       "copy": "复制到剪贴板",
       "paste": "粘贴 (Ctrl+V)",
       "reset": "重置",
-      "undo": "撤销"
+      "undo": "撤销",
+      "redo": "重做"
     },
     "crop": {
       "hint": "按住鼠标拖动选择裁剪区域"
@@ -642,6 +682,17 @@
         "height": "高度",
         "keepRatio": "保持比例",
         "apply": "应用调整"
+      },
+      "filter": {
+        "title": "滤镜",
+        "brightness": "亮度",
+        "contrast": "对比度",
+        "saturation": "饱和度",
+        "grayscale": "灰度",
+        "blur": "模糊",
+        "sepia": "怀旧",
+        "apply": "应用滤镜",
+        "reset": "重置"
       }
     },
     "canvas": {
@@ -678,12 +729,18 @@
       "invalidSize": "尺寸无效",
       "reset": "已重置",
       "undone": "已撤销",
+      "redone": "已重做",
       "downloadStarted": "下载已开始",
       "pasted": "已从剪贴板粘贴图片",
       "copied": "已复制到剪贴板",
       "copyError": "复制失败，请重试",
       "pasteError": "粘贴失败，请重试",
-      "noImageInClipboard": "剪贴板中没有图片"
+      "noImageInClipboard": "剪贴板中没有图片",
+      "invalidImage": "无效的图片文件",
+      "sizeTooLarge": "尺寸过大，最大支持 {{max}} 像素",
+      "cropActive": "请先退出裁剪模式",
+      "noFilterApplied": "未应用任何滤镜",
+      "filterApplied": "滤镜已应用"
     }
   },
   "videoEditor": {

@@ -17,7 +17,11 @@
   "empty": {
     "icon": "🔍",
     "title": "No matching tools found",
-    "description": "Try using different keywords"
+    "description": "Try using different keywords",
+    "errorTitle": "Error"
+  },
+  "error": {
+    "loadFailed": "Failed to load tool list, please refresh and try again"
   },
   "back": "Back to Home",
   "tags": {
@@ -32,7 +36,18 @@
     "格式化": "Formatter",
     "图片": "Image",
     "网络": "Network",
-    "GitHub": "GitHub"
+    "GitHub": "GitHub",
+    "视频": "Video",
+    "编辑": "Editing",
+    "FFmpeg": "FFmpeg",
+    "Python": "Python",
+    "编程": "Programming",
+    "IDE": "IDE",
+    "游戏": "Game",
+    "娱乐": "Entertainment",
+    "Rust": "Rust",
+    "WASM": "WASM",
+    "科研": "Research"
   },
   "language": {
     "name": "English",
@@ -66,6 +81,18 @@
     "video-editor": {
       "name": "Video Editor",
       "description": "Online video editor with cutting, format conversion, multi-track audio, local processing"
+    },
+    "python-ide": {
+      "name": "🐍 Python IDE",
+      "description": "Online Python IDE based on Pyodide, supports code editing, Notebook mode, matplotlib plotting, and pip package management"
+    },
+    "snake-game": {
+      "name": "Snake Game",
+      "description": "High-performance Snake game built with Rust + WebAssembly, supports keyboard and touch controls"
+    },
+    "image-editor": {
+      "name": "Image Editor",
+      "description": "Easy-to-use online image editor with crop, rotate, flip, resize and more"
     }
   },
   "base64": {
@@ -198,7 +225,8 @@
       "paletteSelected": "Palette selected",
       "colorFromPalette": "Color from palette",
       "colorApplied": "Color applied",
-      "copyError": "Copy failed"
+      "copyError": "Copy failed",
+      "storageError": "Save failed: storage quota exceeded"
     }
   },
   "jsonFormatter": {
@@ -308,7 +336,8 @@
       "paste": "Paste (Ctrl+V)",
       "upload": "Upload Image",
       "copyResult": "Copy Result",
-      "download": "Download PNG"
+      "download": "Download PNG",
+      "cancel": "Cancel"
     },
     "settings": {
       "title": "Settings",
@@ -373,7 +402,12 @@
       "downloadStarted": "⬇️ Download started",
       "uploadFirst": "Please upload or paste an image first",
       "pickColorHint": "🎨 Click original image to pick color, press ESC to cancel",
-      "colorPicked": "✅ Color picked: {{color}}"
+      "colorPicked": "✅ Color picked: {{color}}",
+      "invalidFileType": "⚠️ Please upload an image file (JPG, PNG, GIF, WebP)",
+      "imageResized": "📐 Image resized to {{width}}×{{height}} for performance",
+      "invalidHex": "❌ Invalid hex color code",
+      "invalidImage": "❌ Cannot read this file, please upload a valid image",
+      "processError": "❌ Image processing error, please refresh the page"
     }
   },
   "githubhosts": {
@@ -391,6 +425,10 @@
     "hostsContent": "Hosts File Content",
     "hostsContentSubtitle": "(Copy and paste directly to hosts file)",
     "hostsContentTitle": "Copy and Use Directly",
+    "resolving": "Resolving...",
+    "fetchFailed": "Fetch failed",
+    "noValidIP": "No valid IP addresses fetched, please retry later",
+    "initialHostsContent": "# Click \"Fetch Latest IPs\" to generate hosts content",
     "tips": {
       "usage": {
         "title": "Usage",
@@ -403,12 +441,13 @@
     },
     "toast": {
       "allSuccess": "All IPs fetched successfully",
-      "partialSuccess": "Some IPs fetched successfully",
+      "partialSuccess": "{{success}}/{{total}} IPs fetched successfully",
       "allFailed": "Failed to fetch IPs, please retry later",
       "copied": "Command copied to clipboard",
       "noCommand": "No command to copy",
       "noContent": "No content to copy",
-      "hostsCopied": "Hosts content copied to clipboard"
+      "hostsCopied": "Hosts content copied to clipboard",
+      "copyFailed": "Copy failed, please retry"
     }
   },
   "snake": {
@@ -604,7 +643,7 @@
   },
   "imageEditor": {
     "title": "🖼️ Image Editor",
-    "subtitle": "Easy-to-use online image editor with crop, rotate, flip and more",
+    "subtitle": "Easy-to-use online image editor with crop, rotate, flip, filters and more",
     "backToHome": "Back to Home",
     "buttons": {
       "upload": "Upload Image",
@@ -612,7 +651,8 @@
       "copy": "Copy to Clipboard",
       "paste": "Paste (Ctrl+V)",
       "reset": "Reset",
-      "undo": "Undo"
+      "undo": "Undo",
+      "redo": "Redo"
     },
     "crop": {
       "hint": "Hold and drag on image to select crop area"
@@ -642,6 +682,17 @@
         "height": "Height",
         "keepRatio": "Keep Ratio",
         "apply": "Apply Resize"
+      },
+      "filter": {
+        "title": "Filters",
+        "brightness": "Brightness",
+        "contrast": "Contrast",
+        "saturation": "Saturation",
+        "grayscale": "Grayscale",
+        "blur": "Blur",
+        "sepia": "Sepia",
+        "apply": "Apply Filters",
+        "reset": "Reset"
       }
     },
     "canvas": {
@@ -678,12 +729,18 @@
       "invalidSize": "Invalid size",
       "reset": "Reset",
       "undone": "Undone",
+      "redone": "Redone",
       "downloadStarted": "Download started",
       "pasted": "Image pasted from clipboard",
       "copied": "Copied to clipboard",
       "copyError": "Copy failed, please try again",
       "pasteError": "Paste failed, please try again",
-      "noImageInClipboard": "No image in clipboard"
+      "noImageInClipboard": "No image in clipboard",
+      "invalidImage": "Invalid image file",
+      "sizeTooLarge": "Size too large, maximum {{max}} pixels supported",
+      "cropActive": "Please exit crop mode first",
+      "noFilterApplied": "No filter applied",
+      "filterApplied": "Filter applied"
     }
   },
   "videoEditor": {

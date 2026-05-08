@@ -22,7 +22,7 @@
             <!-- 搜索和筛选区域 -->
             <div class="toolbar">
                 <div class="search-box">
-                    <input type="text" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="搜索工具..." class="search-input">
+                    <input type="text" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="搜索工具..." class="search-input" maxlength="100">
                     <span class="search-icon">🔍</span>
                 </div>
                 <div class="filter-tags" id="filterTags">
@@ -31,17 +31,17 @@
             </div>
 
             <!-- 统计信息 -->
-            <div class="stats" id="stats">
+            <div class="stats" id="stats" aria-live="polite">
                 <!-- 统计信息将通过 JS 动态生成 -->
             </div>
 
             <!-- 工具网格 -->
-            <div class="tools-grid" id="toolsGrid">
+            <div class="tools-grid" id="toolsGrid" aria-live="polite" aria-atomic="false">
                 <!-- 工具卡片将通过 JS 动态生成 -->
             </div>
 
             <!-- 空状态提示 -->
-            <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state" id="emptyState" style="display: none;" role="status" aria-live="polite">
                 <div class="empty-icon" data-i18n="empty.icon">🔍</div>
                 <h3 data-i18n="empty.title">未找到匹配的工具</h3>
                 <p data-i18n="empty.description">尝试使用其他关键词搜索</p>

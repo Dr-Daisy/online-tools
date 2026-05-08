@@ -414,6 +414,13 @@ body {
     font-size: 0.875rem;
 }
 
+/* ===== 减少动态效果偏好 ===== */
+@media (prefers-reduced-motion: reduce) {
+    .tool-card {
+        animation: none;
+    }
+}
+
 /* ===== 响应式设计 ===== */
 @media (max-width: 768px) {
     .header {

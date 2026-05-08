@@ -28,22 +28,22 @@ async function init() {
     try {
         // 初始化国际化
         await I18N.init();
-        
+
         // 初始化语言切换器
         I18N.initLanguageSwitcher('.language-switcher-container');
-        
+
         await loadTools();
         extractAllTags();
         setupEventListeners();
         render();
-        
+
         // 监听语言变化事件，重新渲染
         document.addEventListener('i18n:updated', () => {
             render();
         });
     } catch (error) {
         console.error('初始化失败:', error);
-        showError('加载工具列表失败，请刷新页面重试');
+        showError(I18N.t('error.loadFailed'));
     }
 }
 
@@ -64,6 +64,7 @@ async function loadTools() {
         // 如果加载失败，使用空数组
         state.tools = [];
         state.filteredTools = [];
+        throw error;
     }
 }
 
@@ -84,9 +85,6 @@ function extractAllTags() {
  * 设置事件监听器
  */
 function setupEventListeners() {
-    // 搜索输入
-    elements.searchInput.addEventListener('input', handleSearch);
-    
     // 搜索输入防抖
     let debounceTimer;
     elements.searchInput.addEventListener('input', (e) => {
@@ -95,12 +93,26 @@ function setupEventListeners() {
             handleSearch(e);
         }, 150);
     });
+
+    // 事件委托处理标签点击
+    elements.filterTags.addEventListener('click', (e) => {
+        const tagBtn = e.target.closest('.tag');
+        if (tagBtn) {
+            const tag = tagBtn.getAttribute('data-tag');
+            handleTagClick(tag);
+        }
+    });
 }
 
 /**
  * 处理搜索
  */
 function handleSearch(e) {
+    const rawValue = e.target.value;
+    const maxLength = 100;
+    if (rawValue.length > maxLength) {
+        e.target.value = rawValue.slice(0, maxLength);
+    }
     state.searchQuery = e.target.value.trim().toLowerCase();
     filterTools();
     render();
@@ -108,6 +120,7 @@ function handleSearch(e) {
 
 /**
  * 处理标签点击
+ * @param {string} tag - 被点击的标签
  */
 function handleTagClick(tag) {
     if (state.activeTag === tag) {
@@ -129,7 +142,7 @@ function filterTools() {
         if (state.activeTag && (!tool.tags || !tool.tags.includes(state.activeTag))) {
             return false;
         }
-        
+
         // 搜索筛选
         if (state.searchQuery) {
             const searchFields = [
@@ -137,12 +150,12 @@ function filterTools() {
                 tool.description || '',
                 ...(tool.tags || [])
             ];
-            const match = searchFields.some(field => 
+            const match = searchFields.some(field =>
                 field.toLowerCase().includes(state.searchQuery)
             );
             if (!match) return false;
         }
-        
+
         return true;
     });
 }
@@ -164,20 +177,19 @@ function renderFilterTags() {
         elements.filterTags.innerHTML = '';
         return;
     }
-    
+
     const tagsHtml = state.allTags.map(tag => {
         const isActive = state.activeTag === tag;
         // 使用 i18n 翻译标签
         const displayTag = I18N.t(`tags.${tag}`) !== `tags.${tag}` ? I18N.t(`tags.${tag}`) : tag;
         return `
-            <button class="tag ${isActive ? 'active' : ''}" 
-                    data-tag="${escapeHtml(tag)}"
-                    onclick="handleTagClick('${escapeHtml(tag)}')">
+            <button class="tag ${isActive ? 'active' : ''}"
+                    data-tag="${escapeHtml(tag)}">
                 ${escapeHtml(displayTag)}
             </button>
         `;
     }).join('');
-    
+
     elements.filterTags.innerHTML = tagsHtml;
 }
 
@@ -191,16 +203,39 @@ function renderTools() {
         elements.emptyState.style.display = 'block';
         return;
     }
-    
+
     elements.toolsGrid.style.display = 'grid';
     elements.emptyState.style.display = 'none';
-    
+
     const toolsHtml = state.filteredTools.map(tool => createToolCard(tool)).join('');
     elements.toolsGrid.innerHTML = toolsHtml;
 }
 
 /**
+ * 验证 URL 是否安全（仅允许相对路径和 http/https 协议）
+ * @param {string} url - 待验证的 URL
+ * @returns {boolean} 是否为安全 URL
+ */
+function isSafeUrl(url) {
+    if (!url) {
+        return false;
+    }
+    try {
+        const parsed = new URL(url, window.location.href);
+        // 如果原始 URL 包含协议头，则只允许 http: 和 https:
+        if (/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+            return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        }
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+/**
  * 创建工具卡片 HTML
+ * @param {object} tool - 工具对象
+ * @returns {string} 工具卡片 HTML 字符串
  */
 function createToolCard(tool) {
     const tagsHtml = (tool.tags || []).map(tag => {
@@ -208,17 +243,21 @@ function createToolCard(tool) {
         const displayTag = I18N.t(`tags.${tag}`) !== `tags.${tag}` ? I18N.t(`tags.${tag}`) : tag;
         return `<span class="tool-tag">${escapeHtml(displayTag)}</span>`;
     }).join('');
-    
+
     // 使用 i18n 翻译工具名称和描述
-    const toolKey = tool.id.replace(/-/g, '');
     const i18nNameKey = `tools.${tool.id}.name`;
     const i18nDescKey = `tools.${tool.id}.description`;
-    
-    const displayName = I18N.t(i18nNameKey) !== i18nNameKey ? I18N.t(i18nNameKey) : tool.name;
-    const displayDesc = I18N.t(i18nDescKey) !== i18nDescKey ? I18N.t(i18nDescKey) : tool.description;
-    
+
+    let displayName = I18N.t(i18nNameKey) !== i18nNameKey ? I18N.t(i18nNameKey) : tool.name;
+    if (!displayName) displayName = tool.id || 'Untitled Tool';
+
+    let displayDesc = I18N.t(i18nDescKey) !== i18nDescKey ? I18N.t(i18nDescKey) : tool.description;
+    if (!displayDesc) displayDesc = '';
+
+    const safePath = isSafeUrl(tool.path) ? tool.path : '#';
+
     return `
-        <a href="${escapeHtml(tool.path)}" class="tool-card" data-tool-id="${escapeHtml(tool.id)}">
+        <a href="${escapeHtml(safePath)}" class="tool-card" data-tool-id="${escapeHtml(tool.id)}">
             <div class="tool-header">
                 <div class="tool-icon">${escapeHtml(tool.icon || '🔧')}</div>
                 <h3 class="tool-title">${escapeHtml(displayName)}</h3>
@@ -235,41 +274,49 @@ function createToolCard(tool) {
 function renderStats() {
     const total = state.tools.length;
     const filtered = state.filteredTools.length;
-    
+
     let statsText = '';
     if (filtered === total) {
         statsText = I18N.t('stats.total', { count: total });
     } else {
         statsText = I18N.t('stats.filtered', { filtered, total });
     }
-    
+
     if (state.activeTag) {
         // 使用 i18n 翻译标签
         const displayTag = I18N.t(`tags.${state.activeTag}`) !== `tags.${state.activeTag}` ? I18N.t(`tags.${state.activeTag}`) : state.activeTag;
         statsText += ` · ${I18N.t('stats.tag', { tag: displayTag })}`;
     }
-    
+
     elements.stats.textContent = statsText;
 }
 
 /**
  * HTML 转义，防止 XSS
+ * @param {*} text - 待转义的文本
+ * @returns {string} 转义后的 HTML 字符串
  */
 function escapeHtml(text) {
-    if (typeof text !== 'string') return '';
+    if (text == null) {
+        return '';
+    }
+    const str = String(text);
     const div = document.createElement('div');
-    div.textContent = text;
+    div.textContent = str;
     return div.innerHTML;
 }
 
 /**
  * 显示错误信息
+ * @param {string} message - 错误消息
  */
 function showError(message) {
+    const errorTitle = I18N.t('empty.errorTitle');
+    const titleText = errorTitle !== 'empty.errorTitle' ? errorTitle : '出错了';
     elements.toolsGrid.innerHTML = `
         <div class="empty-state" style="display: block;">
             <div class="empty-icon">⚠️</div>
-            <h3 data-i18n="empty.errorTitle">出错了</h3>
+            <h3>${escapeHtml(titleText)}</h3>
             <p>${escapeHtml(message)}</p>
         </div>
     `;

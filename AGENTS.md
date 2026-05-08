@@ -132,17 +132,26 @@
 使用 Flask 开发服务器（支持 `send_from_directory` 提供所有静态文件）：
 
 ```bash
-# 确保 Python 3.12+ 可用
-python app.py
-# 访问 http://127.0.0.1:5000
+# 确保 Python 3.12+ 可用（uv 会自动使用 .python-version 指定的版本）
+uv run python app.py
+# 访问 http://127.0.0.1:8101
 ```
 
 或使用任意静态文件服务器：
 
 ```bash
-python -m http.server 8000
+uv run python -m http.server 8000
 npx serve .
 ```
+
+### 端口使用规范（重要）
+
+| 场景 | 端口 | 说明 |
+|------|------|------|
+| **用户自行 debug** | `8101` | 当人类用户需要亲自在浏览器中查看、调试、验证页面时，使用 `uv run python app.py` 启动 Flask 服务器，访问 `http://127.0.0.1:8101`。 |
+| **AI 自动化测试** | `80` | 当 AI 编码代理执行 Playwright/Puppeteer 自动化浏览器测试时，**请使用 80 端口**（如 `uv run python -m http.server 80` 或 `npx serve . -l 80`）。这确保测试环境与生产部署的默认 HTTP 端口一致，避免跨端口问题。 |
+
+> **AI 编码代理注意**：你在编写和运行自动化测试脚本时，所有测试 URL（如 `page.goto(...)`）必须使用 `http://127.0.0.1:80/` 前缀，而非 `8101`。`8101` 仅用于用户手动调试场景。
 
 ### 更新 tools.json（添加新工具后必须执行）
 
@@ -258,7 +267,7 @@ wasm-pack build --target web --out-dir ../wasm-pkg
 2. 创建 `tools/<id>/index.html`，页面结构参考现有工具
 3. 运行 `node scripts/scan-tools.js` 自动注册到 `tools.json`
 4. 如需翻译，在 `js/locales/zh-CN.json` 和 `js/locales/en.json` 中添加对应键（命名空间建议用工具 `id`）
-5. 本地用 `python app.py` 预览，确认首页卡片、工具页面、国际化均正常
+5. 本地用 `uv run python app.py` 预览，确认首页卡片、工具页面、国际化均正常
 6. 提交代码并推送到 GitHub
 
 ### CSS 规范
@@ -343,7 +352,7 @@ wasm-pack build --target web --out-dir ../wasm-pkg
 
 代码编写完成后、进入自动化测试之前，必须先进行手动验证：
 
-1. **启动开发服务器**：`python app.py`（确保 Flask 在 `127.0.0.1:5000` 运行）。
+1. **启动开发服务器**：`uv run python app.py`（确保 Flask 在 `127.0.0.1:8101` 运行）。
 2. **功能验证**：在浏览器中手动操作修改的功能，确认基本逻辑正确。
 3. **控制台检查**：打开 DevTools Console，确认无 JS 错误、无 WASM 加载失败、无 404 资源。
 4. **i18n 验证**：切换 zh-CN / en 两种语言，确认新增文本均已翻译且显示正常。
@@ -364,8 +373,8 @@ wasm-pack build --target web --out-dir ../wasm-pkg
 npm install -D @playwright/test
 npx playwright install chromium
 
-# 确保开发服务器在后台运行
-python app.py &
+# 确保开发服务器在后台运行（AI 测试使用 80 端口）
+uv run python -m http.server 80 &
 ```
 
 #### 4.2 测试脚本规范
@@ -390,7 +399,7 @@ for (const vp of VIEWPORTS) {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
     test('palette selection and export', async ({ page }) => {
-      await page.goto('http://127.0.0.1:5000/tools/color-picker/');
+      await page.goto('http://127.0.0.1:80/tools/color-picker/');
       
       // 1. 点击配色方案
       await page.click('[data-testid="palette-nature"]');
@@ -463,19 +472,74 @@ npx playwright show-report
 
 ---
 
-## 测试策略
+## 测试规范
 
-**当前项目没有配置自动化测试框架。**
+### 测试环境隔离
+
+- **测试目录**：所有测试产物必须存放在 `/workspace/tests/` 目录下。
+- **Git 隔离**：`.gitignore` 已包含 `tests/`，测试文件**不得提交到版本控制**，确保生产代码与测试环境完全隔离。
+- **根目录禁止放置测试文件**：`playwright.config.js`、`package.json`、`node_modules/`、`test-results/`、`playwright-report/` 等测试相关文件**禁止出现在项目根目录**。所有 npm/Playwright 配置应置于 `tests/` 内或按需临时创建、事后清理。
+
+### 测试目录结构
+
+```
+/workspace/tests/
+├── bug-analysis/               # Bug 分析报告（按工具分子目录）
+│   ├── homepage-bugs-v2.md
+│   ├── color-picker-bugs-v2.md
+│   ├── github-hosts-bugs-v2.md
+│   ├── remove-background-bugs-v2.md
+│   ├── image-editor-bugs-v2.md
+│   ├── snake-game-bugs-v2.md
+│   ├── homepage/               # 对应工具的截图证据
+│   ├── color-picker/
+│   ├── github-hosts/
+│   ├── remove-background/
+│   ├── image-editor/
+│   └── snake-game/
+└── [其他临时测试脚本/配置]    # 按需创建，任务结束后清理
+```
+
+### 测试产物管理
+
+| 产物类型 | 存放位置 | 保留策略 |
+|---------|---------|---------|
+| Bug 分析报告（`*-bugs-v2.md`） | `tests/bug-analysis/` | 长期保留，作为质量基线 |
+| 截图证据（PNG） | `tests/bug-analysis/<tool-name>/` | 与对应报告一同保留 |
+| Playwright spec 脚本 | `tests/` 内临时存放 | 任务结束后清理，禁止留在根目录 |
+| Playwright HTML 报告 | `tests/playwright-report/` | 临时查看，事后删除 |
+| Playwright trace/test-results | `tests/test-results/` | 临时调试，事后删除 |
+| 视频录制（webm） | `tests/recordings/` | 按需保留，通常事后删除 |
+
+### Bug 分析流程规范
+
+当需要对工具进行深度 Bug 分析时：
+
+1. **每个工具分配独立子 agent** — 并行执行，避免相互干扰。
+2. **宁缺毋滥原则** — 不强制每个 agent 必须找出固定数量 bug；若未发现，应进行代码深度审计而非编造。
+3. **报告格式** — 每个 bug 必须包含：
+   - 严重程度评级（Critical / High / Medium）
+   - 精确复现步骤
+   - 问题源码片段
+   - 从真实用户视角的影响说明
+4. **测试脚本规范** — 使用 Playwright 时：
+   - 测试 URL 必须使用 `http://127.0.0.1:80/`
+   - 静态服务器使用 `python3 -m http.server 80`
+   - 多分辨率覆盖：`1920×1080`、`1366×768`、`768×1024`、`375×667`
+5. **事后清理** — Bug 分析任务结束后，agent 必须自行清理临时测试脚本、spec 文件和 HTML 报告，仅保留最终分析报告及配套截图。
+
+### 回归测试策略
 
 验证变更正确性的方式：
-1. **本地手动测试**：启动 `python app.py`，在浏览器中验证
-2. **功能检查清单**：
+1. **本地手动测试**：启动 `uv run python app.py`，在浏览器中验证
+2. **自动化测试**：在 `tests/` 目录下编写 Playwright 脚本，覆盖修改的功能路径
+3. **功能检查清单**：
    - 首页工具卡片是否正常渲染
    - 搜索和标签筛选是否工作
    - 语言切换器是否正确切换并持久化到 localStorage
    - 新工具页面是否能正确加载 i18n 翻译
    - 移动端响应式布局是否正常
-3. **Rust 工具变更**：重新执行 `wasm-pack build`，在浏览器控制台检查 WASM 加载和运行
+4. **Rust 工具变更**：重新执行 `wasm-pack build`，在浏览器控制台检查 WASM 加载和运行
 
 ---
 

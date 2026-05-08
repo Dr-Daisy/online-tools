@@ -40,9 +40,9 @@ if __name__ == '__main__':
     print("=" * 50)
     print("🧰 工具箱服务器启动中...")
     print("=" * 50)
-    print("访问地址: http://127.0.0.1:5000")
+    print("访问地址: http://127.0.0.1:8101")
     print("按 Ctrl+C 停止服务器")
     print("=" * 50)
     
     # 开启调试模式，方便开发
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=8101, debug=True)
