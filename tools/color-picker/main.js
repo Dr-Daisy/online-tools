@@ -103,40 +103,39 @@ const scientificPalettes = {
         }
     ]
 };
-
 let currentColor = { r: 79, g: 70, b: 229 };
 let baseHarmonyColor = { r: 79, g: 70, b: 229 };
 let currentTab = 'journal';
 let currentExportTab = 'matplotlib';
 let currentPalette = null;
 let currentHarmonySelection = 'complementary';
-
+let toastTimeout = null;
+let toastHideTimeout = null;
 // Initialize
 document.addEventListener('DOMContentLoaded', async () => {
     await I18N.init();
     I18N.initLanguageSwitcher('.language-switcher-container');
-    
     updateAllFromRGB(currentColor.r, currentColor.g, currentColor.b);
     loadSavedColors();
     renderPalettes();
     updateExportCode();
-    
     selectPaletteCategory('journal');
     selectHarmonyType('complementary');
-    
     document.getElementById('nativePicker').addEventListener('input', (e) => {
         const hex = e.target.value;
         const rgb = hexToRgb(hex);
-        updateAllFromRGB(rgb.r, rgb.g, rgb.b);
+        if (rgb) {
+            updateAllFromRGB(rgb.r, rgb.g, rgb.b);
+        }
     });
-    
     document.getElementById('hexInput').addEventListener('input', handleHexInput);
     document.getElementById('rgbInput').addEventListener('input', handleRgbInput);
     document.getElementById('hslInput').addEventListener('input', handleHslInput);
-
     document.addEventListener('i18n:updated', () => {
         renderPalettes();
         updateExportCode();
+        selectPaletteCategory(currentTab);
+        selectHarmonyType(currentHarmonySelection);
     });
 });
 
@@ -169,8 +168,8 @@ function renderPalettes() {
         if (!container) return;
         
         container.innerHTML = scientificPalettes[category].map((palette, index) => {
-            const name = I18N.t(palette.nameKey) || palette.name;
-            const desc = palette.description ? `<span class="text-xs text-slate-400 ml-2">${palette.description}</span>` : '';
+            const name = escapeHtml(I18N.t(palette.nameKey) || palette.name);
+            const desc = palette.description ? `<span class="text-xs text-slate-400 ml-2">${escapeHtml(palette.description)}</span>` : '';
             return `
                 <div class="palette-card glass-panel p-3 rounded-lg border ${currentPalette === palette.name ? 'active' : ''}">
                     <div class="flex justify-between items-center mb-2 cursor-pointer" onclick="selectPalette('${category}', ${index})">
@@ -193,10 +192,17 @@ function renderPalettes() {
 
 function selectPalette(category, index) {
     const palette = scientificPalettes[category][index];
-    currentPalette = palette.name;
+    if (currentPalette === palette.name) {
+        currentPalette = null;
+    } else {
+        currentPalette = palette.name;
+    }
     renderPalettes();
     updateExportCode();
-    showToast(I18N.t('colorPicker.toast.paletteSelected') + ': ' + palette.name, 'success');
+    if (currentPalette) {
+        const paletteName = I18N.t(palette.nameKey) || palette.name;
+        showToast(I18N.t('colorPicker.toast.paletteSelected') + ': ' + paletteName, 'success');
+    }
 }
 
 function selectPaletteColor(category, index, colorIndex) {
@@ -206,7 +212,8 @@ function selectPaletteColor(category, index, colorIndex) {
     renderPalettes();
     updateExportCode();
     selectColor(color);
-    showToast(I18N.t('colorPicker.toast.colorFromPalette') + ': ' + palette.name + ' #' + (colorIndex + 1), 'success');
+    const paletteName = I18N.t(palette.nameKey) || palette.name;
+    showToast(I18N.t('colorPicker.toast.colorFromPalette') + ': ' + paletteName + ' #' + (colorIndex + 1), 'success');
 }
 
 function updateExportCode() {
@@ -310,33 +317,60 @@ function getPaletteColors(paletteName) {
     return [];
 }
 
-function copyExportCode() {
+async function copyExportCode() {
     const code = document.getElementById('exportCode').textContent;
-    navigator.clipboard.writeText(code).then(() => {
+    try {
+        await navigator.clipboard.writeText(code);
         showToast(I18N.t('colorPicker.toast.copied'), 'success');
-    });
+    } catch (e) {
+        showToast(I18N.t('colorPicker.toast.copyError'), 'error');
+    }
 }
 
 function handleHexInput(e) {
     const hex = e.target.value;
-    if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
-        const rgb = hexToRgb(hex);
-        updateAllFromRGB(rgb.r, rgb.g, rgb.b, 'hex');
+    const input = e.target;
+    const expanded = expandHexShorthand(hex);
+    if (isValidHex(expanded)) {
+        input.classList.remove('invalid');
+        if (hex !== expanded) {
+            input.value = expanded.toUpperCase();
+        }
+        const rgb = hexToRgb(expanded);
+        if (rgb) {
+            updateAllFromRGB(rgb.r, rgb.g, rgb.b, 'hex');
+        }
+    } else {
+        input.classList.add('invalid');
     }
 }
 
 function handleRgbInput(e) {
-    const match = e.target.value.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+    const match = e.target.value.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/);
+    const input = e.target;
     if (match) {
-        updateAllFromRGB(parseInt(match[1]), parseInt(match[2]), parseInt(match[3]), 'rgb');
+        input.classList.remove('invalid');
+        const r = clamp(parseInt(match[1]), 0, 255);
+        const g = clamp(parseInt(match[2]), 0, 255);
+        const b = clamp(parseInt(match[3]), 0, 255);
+        updateAllFromRGB(r, g, b, 'rgb');
+    } else {
+        input.classList.add('invalid');
     }
 }
 
 function handleHslInput(e) {
-    const match = e.target.value.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
+    const match = e.target.value.match(/hsl\(\s*(\d+)\s*,\s*(\d+)%\s*,\s*(\d+)%\s*\)/);
+    const input = e.target;
     if (match) {
-        const rgb = hslToRgb(parseInt(match[1]), parseInt(match[2]), parseInt(match[3]));
+        input.classList.remove('invalid');
+        const h = clamp(parseInt(match[1]), 0, 360);
+        const s = clamp(parseInt(match[2]), 0, 100);
+        const l = clamp(parseInt(match[3]), 0, 100);
+        const rgb = hslToRgb(h, s, l);
         updateAllFromRGB(rgb.r, rgb.g, rgb.b, 'hsl');
+    } else {
+        input.classList.add('invalid');
     }
 }
 
@@ -409,23 +443,25 @@ function renderHarmonyColors(containerId, colors) {
 
 function applyHarmonyColor(hex) {
     const rgb = hexToRgb(hex);
+    if (!rgb) return;
     currentColor = { r: rgb.r, g: rgb.g, b: rgb.b };
-    
+
     const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
     const cmyk = rgbToCmyk(rgb.r, rgb.g, rgb.b);
-    
+
     const preview = document.getElementById('colorPreview');
     preview.style.backgroundColor = hex;
     preview.textContent = hex.toUpperCase();
     preview.style.color = getContrastColor(rgb.r, rgb.g, rgb.b);
-    
+
     document.getElementById('hexInput').value = hex.toUpperCase();
     document.getElementById('rgbInput').value = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
     document.getElementById('hslInput').value = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
     document.getElementById('cmykInput').value = `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
-    
+
     document.getElementById('nativePicker').value = hex;
-    
+
+    // 点击 harmony 颜色时不重新计算 harmony，仅同步当前颜色到预览和输入框
     updateExportCode();
     showToast(I18N.t('colorPicker.toast.colorApplied'), 'success');
 }
@@ -460,7 +496,7 @@ function renderPaletteDropdown() {
     ];
     
     menu.innerHTML = categories.map(cat => {
-        const name = I18N.t(cat.nameKey) || cat.key;
+        const name = escapeHtml(I18N.t(cat.nameKey) || cat.key);
         const isActive = currentTab === cat.key;
         return `
             <div class="rich-dropdown-item ${isActive ? 'active' : ''}" onclick="selectPaletteCategory('${cat.key}')">
@@ -542,8 +578,8 @@ function renderHarmonyDropdown() {
     const currentHarmony = getCurrentHarmonySelection();
     
     menu.innerHTML = harmonies.map(h => {
-        const name = I18N.t(h.nameKey) || h.key;
-        const desc = I18N.t(h.descKey) || '';
+        const name = escapeHtml(I18N.t(h.nameKey) || h.key);
+        const desc = escapeHtml(I18N.t(h.descKey) || '');
         const isActive = currentHarmony === h.key;
         const colorHexes = h.colors.map(c => {
             const rgb = hslToRgb(c.h, c.s, c.l);
@@ -664,7 +700,9 @@ function switchHarmony(harmony) {
 
 function selectColor(hex) {
     const rgb = hexToRgb(hex);
-    updateAllFromRGB(rgb.r, rgb.g, rgb.b);
+    if (rgb) {
+        updateAllFromRGB(rgb.r, rgb.g, rgb.b);
+    }
 }
 
 function randomColor() {
@@ -681,9 +719,13 @@ function saveColor() {
     if (!saved.includes(hex)) {
         saved.unshift(hex);
         if (saved.length > 20) saved = saved.slice(0, 20);
-        localStorage.setItem('savedColors', JSON.stringify(saved));
-        loadSavedColors();
-        showToast(I18N.t('colorPicker.toast.colorSaved'), 'success');
+        try {
+            localStorage.setItem('savedColors', JSON.stringify(saved));
+            loadSavedColors();
+            showToast(I18N.t('colorPicker.toast.colorSaved'), 'success');
+        } catch (e) {
+            showToast(I18N.t('colorPicker.toast.storageError'), 'error');
+        }
     } else {
         showToast(I18N.t('colorPicker.toast.colorExists'), 'info');
     }
@@ -698,11 +740,16 @@ function loadSavedColors() {
         return;
     }
     
-    container.innerHTML = saved.map(hex => 
-        `<div class="saved-color-item w-10 h-10 rounded-lg border-2 border-slate-600 cursor-pointer shadow-md" 
-              style="background-color: ${hex}" 
-              onclick="selectColor('${hex}')" title="${hex}"></div>`
-    ).join('');
+    container.innerHTML = '';
+    saved.forEach(hex => {
+        if (!isValidHex(hex)) return;
+        const div = document.createElement('div');
+        div.className = 'saved-color-item w-10 h-10 rounded-lg border-2 border-slate-600 cursor-pointer shadow-md';
+        div.style.backgroundColor = hex;
+        div.title = hex;
+        div.onclick = () => selectColor(hex);
+        container.appendChild(div);
+    });
 }
 
 function clearSaved() {
@@ -739,93 +786,13 @@ function showToast(message, type = 'info') {
     toast.classList.remove('hidden');
     toast.classList.remove('translate-x-full');
     
-    setTimeout(() => {
+    if (toastTimeout) clearTimeout(toastTimeout);
+    if (toastHideTimeout) clearTimeout(toastHideTimeout);
+    
+    toastTimeout = setTimeout(() => {
         toast.classList.add('translate-x-full');
-        setTimeout(() => {
+        toastHideTimeout = setTimeout(() => {
             toast.classList.add('hidden');
         }, 300);
     }, 2000);
-}
-
-// Color conversion functions
-function rgbToHex(r, g, b) {
-    return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-
-function hexToRgb(hex) {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result ? {
-        r: parseInt(result[1], 16),
-        g: parseInt(result[2], 16),
-        b: parseInt(result[3], 16)
-    } : { r: 0, g: 0, b: 0 };
-}
-
-function rgbToHsl(r, g, b) {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    
-    if (max === min) {
-        h = s = 0;
-    } else {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        switch (max) {
-            case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
-            case g: h = ((b - r) / d + 2) / 6; break;
-            case b: h = ((r - g) / d + 4) / 6; break;
-        }
-    }
-    
-    return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
-}
-
-function hslToRgb(h, s, l) {
-    h /= 360; s /= 100; l /= 100;
-    let r, g, b;
-    
-    if (s === 0) {
-        r = g = b = l;
-    } else {
-        const hue2rgb = (p, q, t) => {
-            if (t < 0) t += 1;
-            if (t > 1) t -= 1;
-            if (t < 1/6) return p + (q - p) * 6 * t;
-            if (t < 1/2) return q;
-            if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
-            return p;
-        };
-        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-        const p = 2 * l - q;
-        r = hue2rgb(p, q, h + 1/3);
-        g = hue2rgb(p, q, h);
-        b = hue2rgb(p, q, h - 1/3);
-    }
-    
-    return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
-}
-
-function rgbToCmyk(r, g, b) {
-    let c = 1 - (r / 255);
-    let m = 1 - (g / 255);
-    let y = 1 - (b / 255);
-    let k = Math.min(c, Math.min(m, y));
-    
-    c = (c - k) / (1 - k) || 0;
-    m = (m - k) / (1 - k) || 0;
-    y = (y - k) / (1 - k) || 0;
-    
-    return {
-        c: Math.round(c * 100),
-        m: Math.round(m * 100),
-        y: Math.round(y * 100),
-        k: Math.round(k * 100)
-    };
-}
-
-function getContrastColor(r, g, b) {
-    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return luminance > 0.5 ? '#1f2937' : '#ffffff';
 }
