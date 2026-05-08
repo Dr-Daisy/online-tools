@@ -54,8 +54,16 @@
         <!-- Main Content -->
         <div class="glass-panel rounded-2xl shadow-2xl p-6 md:p-8">
             <!-- Game Canvas -->
-            <div class="game-canvas-container mb-6 mx-auto" style="width: fit-content;">
-                <canvas id="gameCanvas"></canvas>
+            <div class="game-canvas-container mb-6 mx-auto relative" style="width: fit-content;">
+                <canvas id="gameCanvas" tabindex="0"></canvas>
+                <div id="gameOverOverlay" class="game-over-overlay hidden">
+                    <h2 class="text-3xl font-bold mb-4" data-i18n="snake.gameOver.title">Game Over</h2>
+                    <p class="text-xl mb-2" data-i18n="snake.gameOver.finalScore">Final Score</p>
+                    <p class="text-4xl font-bold text-yellow-400 mb-6" id="finalScore">0</p>
+                    <button id="gameOverRestart" class="btn-success text-white px-6 py-3 rounded-xl font-medium shadow-lg">
+                        <span data-i18n="snake.buttons.restart">Restart</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Control Buttons -->

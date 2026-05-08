@@ -61,15 +61,21 @@ impl GameState {
     
     fn generate_food(&mut self) {
         use js_sys::Math;
-        loop {
-            let x = (Math::random() * GRID_WIDTH as f64) as u32;
-            let y = (Math::random() * GRID_HEIGHT as f64) as u32;
-            // 确保食物不在蛇身上
-            if !self.snake.iter().any(|p| p.x == x && p.y == y) {
-                self.food = Position { x, y };
-                break;
+        let mut empty_cells = Vec::new();
+        for x in 0..GRID_WIDTH {
+            for y in 0..GRID_HEIGHT {
+                if !self.snake.iter().any(|p| p.x == x && p.y == y) {
+                    empty_cells.push((x, y));
+                }
             }
         }
+        if empty_cells.is_empty() {
+            self.game_over = true;
+            return;
+        }
+        let idx = (Math::random() * empty_cells.len() as f64) as usize;
+        let (x, y) = empty_cells[idx];
+        self.food = Position { x, y };
     }
     
     fn update(&mut self) {
@@ -100,27 +106,27 @@ impl GameState {
             },
         };
         
-        // 检测碰撞（撞到自己）
-        if self.snake.iter().any(|p| p.x == new_head.x && p.y == new_head.y) {
-            self.game_over = true;
-            return;
-        }
-        
         // 移动蛇
         self.snake.insert(0, new_head);
         
         // 检测是否吃到食物
-        if new_head.x == self.food.x && new_head.y == self.food.y {
+        let growing = new_head.x == self.food.x && new_head.y == self.food.y;
+        if growing {
             self.score += 10;
             self.generate_food();
         } else {
             self.snake.pop();
         }
+        
+        // 检测碰撞（撞到自己，排除头部）
+        if self.snake[1..].iter().any(|p| p.x == new_head.x && p.y == new_head.y) {
+            self.game_over = true;
+        }
     }
     
     fn change_direction(&mut self, new_direction: Direction) {
-        // 防止直接反向移动
-        let can_change = match (self.direction, new_direction) {
+        // 防止直接反向移动（基于下一帧方向）
+        let can_change = match (self.next_direction, new_direction) {
             (Direction::Up, Direction::Down) => false,
             (Direction::Down, Direction::Up) => false,
             (Direction::Left, Direction::Right) => false,
@@ -133,7 +139,9 @@ impl GameState {
     }
     
     fn toggle_pause(&mut self) {
-        self.paused = !self.paused;
+        if !self.game_over {
+            self.paused = !self.paused;
+        }
     }
     
     fn restart(&mut self) {
@@ -251,6 +259,9 @@ impl SnakeGame {
     }
     
     pub fn handle_key(&mut self, key: &str) {
+        if self.state.game_over && key != " " {
+            return;
+        }
         match key {
             "ArrowUp" | "w" | "W" => self.state.change_direction(Direction::Up),
             "ArrowDown" | "s" | "S" => self.state.change_direction(Direction::Down),
@@ -263,6 +274,10 @@ impl SnakeGame {
     
     pub fn get_score(&self) -> u32 {
         self.state.score
+    }
+    
+    pub fn get_length(&self) -> usize {
+        self.state.snake.len()
     }
     
     pub fn is_game_over(&self) -> bool {
